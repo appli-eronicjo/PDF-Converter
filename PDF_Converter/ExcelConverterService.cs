@@ -26,7 +26,8 @@ namespace ExcelBatchConverter
         /// </summary>
         public void ProcessDirectory(
             string rootFolder,
-            DateTime targetDate,
+            DateTime targetDateFrom,
+            DateTime targetDateTo,
             DateFilterOption filterOption,
             OutputFormat format,
             IProgress<string> logProgress,
@@ -51,8 +52,8 @@ namespace ExcelBatchConverter
                                     : fi.LastWriteTime.Date;
 
                 return filterOption == DateFilterOption.ModifiedExactDate
-                    ? fileDate == targetDate.Date
-                    : fileDate >= targetDate.Date;
+                       ? fileDate == targetDateFrom.Date
+                       : fileDate >= targetDateFrom.Date && fileDate <= targetDateTo.Date;
             }).ToList();
 
             if (filteredFiles.Count == 0)

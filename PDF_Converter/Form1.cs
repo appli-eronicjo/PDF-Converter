@@ -59,16 +59,19 @@ namespace PDF_Converter
             ToggleUI(false);
             txtLog.Clear();
 
+            DateTime date_from = dateTimePickerFrom.Value;
+            DateTime date_to = dateTimePickerTo.Value;
             try
             {
-                DateTime selectedDate = dateTimePicker.Value;
+                DateTime selectedDate = dateTimePickerFrom.Value;
 
                 // Run heavy Excel processing off the main UI thread
                 await Task.Run(() =>
                 {
                     _converterService.ProcessDirectory(
                         folderPath,
-                        selectedDate,
+                        date_from,
+                        date_to,
                         DateFilterOption.ModifiedOnOrAfter, // Adjust based on your UI dropdown if needed
                         OutputFormat.PDF,                    // Adjust based on your UI dropdown if needed
                         logProgress,
@@ -92,7 +95,7 @@ namespace PDF_Converter
         {
             btnBrowse.Enabled = enabled;
             convertBtn.Enabled = enabled;
-            dateTimePicker.Enabled = enabled;
+            dateTimePickerFrom.Enabled = enabled;
         }
 
         private void txtLog_Click(object sender, EventArgs e)
